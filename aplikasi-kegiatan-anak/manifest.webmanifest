@@ -1,0 +1,41 @@
+{
+  "id": "./",
+  "name": "Bintang Kecil — Checklist Kegiatan Anak",
+  "short_name": "Bintang Kecil",
+  "description": "Checklist kegiatan harian anak yang ceria dan penuh warna. Beri poin di setiap kegiatan, lihat total poin mingguan, lengkap dengan konfeti dan bintang!",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9EE",
+  "theme_color": "#7C5CFF",
+  "categories": ["kids", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

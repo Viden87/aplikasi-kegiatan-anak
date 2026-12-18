@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7C5CFF">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Bintang Kecil — checklist kegiatan harian anak yang ceria, penuh warna, dan menyenangkan.">
+  <title>Bintang Kecil ⭐ Checklist Kegiatan Anak</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bintang Kecil">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Efek konfeti -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="app" id="app">
+
+    <!-- Header -->
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoStar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFE873"/>
+              <stop offset="1" stop-color="#FFB020"/>
+            </linearGradient>
+          </defs>
+          <path d="M256 60 L301.8 171.9 L422.4 180.9 L330.2 259.1 L358.9 376.6 L256 313 L153.1 376.6 L181.8 259.1 L89.6 180.9 L210.2 171.9 Z"
+                fill="url(#logoStar)" stroke="#FFB020" stroke-width="14" stroke-linejoin="round"/>
+          <ellipse cx="216" cy="222" rx="13" ry="17" fill="#3B2A6B"/>
+          <ellipse cx="296" cy="222" rx="13" ry="17" fill="#3B2A6B"/>
+          <circle cx="212" cy="216" r="4.5" fill="#fff"/>
+          <circle cx="292" cy="216" r="4.5" fill="#fff"/>
+          <circle cx="188" cy="256" r="17" fill="#FF8FA3" opacity=".8"/>
+          <circle cx="324" cy="256" r="17" fill="#FF8FA3" opacity=".8"/>
+          <path d="M232 264 Q256 288 280 264" fill="none" stroke="#3B2A6B" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Bintang Kecil</h1>
+          <p>Checklist Kegiatan Harian</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Pengaturan">⚙️</button>
+    </header>
+
+    <!-- Sapaan -->
+    <section class="hello" aria-label="Sapaan">
+      <h2 id="greet">Selamat pagi, Adik! 👋</h2>
+      <p class="date" id="dateLine">📅 Hari ini</p>
+    </section>
+
+    <!-- Kartu kemajuan -->
+    <section class="progress-card" id="progressCard" aria-label="Kemajuan hari ini">
+      <span class="bubble b1" aria-hidden="true"></span>
+      <span class="bubble b2" aria-hidden="true"></span>
+
+      <div class="ring-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="92" height="92">
+          <circle cx="50" cy="50" r="40" class="ring-bg"/>
+          <circle cx="50" cy="50" r="40" class="ring-fg" id="ringFg"/>
+        </svg>
+        <div class="ring-label"><span id="pctText">0%</span></div>
+      </div>
+
+      <div class="progress-info" aria-live="polite">
+        <p class="prog-msg" id="progMsg">Ayo mulai hari seru ini! 🚀</p>
+        <p class="prog-sub" id="progSub">0 dari 14 kegiatan selesai</p>
+        <div class="pills">
+          <span class="pill" id="todayPtsPill">
+            <span aria-hidden="true">⭐</span><span id="todayPtsText">0 poin</span>
+          </span>
+          <span class="pill" id="streakPill" hidden>
+            <span aria-hidden="true">🔥</span><span id="streakText"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kartu poin mingguan -->
+    <section class="weekly-card" id="weeklyCard" aria-label="Poin minggu ini">
+      <div class="weekly-head">
+        <div class="weekly-title">
+          <span class="weekly-icon" aria-hidden="true">🏆</span>
+          <div>
+            <h3>Poin Minggu Ini</h3>
+            <p class="weekly-range" id="weekRange">Senin – Minggu</p>
+          </div>
+        </div>
+        <div class="weekly-total" aria-live="polite">
+          <span class="weekly-star" aria-hidden="true">⭐</span>
+          <span id="weekTotal">0</span>
+          <small>poin</small>
+        </div>
+      </div>
+      <div class="week-chart" id="weekChart" role="img" aria-label="Grafik poin harian minggu ini"></div>
+    </section>
+
+    <!-- Daftar kegiatan -->
+    <main id="taskArea" aria-label="Daftar kegiatan"></main>
+  </div>
+
+  <!-- Tombol tambah -->
+  <button class="add-btn" id="addBtn" type="button">
+    <span aria-hidden="true">➕</span> Tambah Kegiatan
+  </button>
+
+  <!-- ====== Sheet: Tambah / Ubah Kegiatan ====== -->
+  <div class="overlay" id="taskOverlay" hidden></div>
+  <section class="sheet" id="taskSheet" role="dialog" aria-modal="true" aria-labelledby="taskSheetTitle" hidden>
+    <div class="handle" aria-hidden="true"></div>
+    <h2 id="taskSheetTitle">Tambah Kegiatan ✨</h2>
+
+    <div class="preview">
+      <div class="preview-emoji" id="previewEmoji" aria-hidden="true">⭐️</div>
+      <div class="field" style="flex:1;margin:0;min-width:0">
+        <label for="fName">Nama kegiatan</label>
+        <input class="input" id="fName" type="text" maxlength="40" placeholder="Contoh: Sikat gigi"
+               autocomplete="off" enterkeyhint="done">
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="emojiLabel">Pilih ikon</label>
+      <div class="emoji-grid" id="emojiGrid" role="group" aria-labelledby="emojiLabel"></div>
+    </div>
+
+    <div class="field">
+      <label for="fTime">Waktu</label>
+      <input class="input" id="fTime" type="time" step="60" value="08:00" required>
+    </div>
+
+    <div class="field">
+      <label for="fPoints">Poin kegiatan ⭐</label>
+      <div class="stepper">
+        <button class="step-btn" id="ptsMinus" type="button" aria-label="Kurangi poin">−</button>
+        <div class="step-value">
+          <input id="fPoints" type="number" min="1" max="999" step="1" value="10" inputmode="numeric" aria-label="Jumlah poin">
+          <span>poin</span>
+        </div>
+        <button class="step-btn" id="ptsPlus" type="button" aria-label="Tambah poin">+</button>
+      </div>
+      <div class="presets" id="ptsPresets" role="group" aria-label="Pilihan cepat poin">
+        <button class="preset" type="button" data-pts="5">5</button>
+        <button class="preset" type="button" data-pts="10">10</button>
+        <button class="preset" type="button" data-pts="15">15</button>
+        <button class="preset" type="button" data-pts="20">20</button>
+        <button class="preset" type="button" data-pts="25">25</button>
+        <button class="preset" type="button" data-pts="50">50</button>
+      </div>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn btn-primary" id="saveTaskBtn" type="button">Simpan Kegiatan 💾</button>
+      <div class="btn-row">
+        <button class="btn btn-danger" id="deleteTaskBtn" type="button" style="flex:1">Hapus 🗑️</button>
+        <button class="btn btn-ghost" id="cancelTaskBtn" type="button" style="flex:1">Batal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Sheet: Pengaturan ====== -->
+  <div class="overlay" id="settingsOverlay" hidden></div>
+  <section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="handle" aria-hidden="true"></div>
+    <h2 id="settingsTitle">Pengaturan ⚙️</h2>
+
+    <div class="field">
+      <label for="sName">Nama anak</label>
+      <input class="input" id="sName" type="text" maxlength="20" placeholder="Adik" autocomplete="off">
+    </div>
+
+    <label class="switch-row" for="sSound">
+      <span>🔊 Suara ceria</span>
+      <input class="switch" id="sSound" type="checkbox" role="switch">
+    </label>
+
+    <div class="sheet-actions">
+      <button class="btn btn-primary" id="saveSettingsBtn" type="button">Simpan Pengaturan ✅</button>
+      <button class="btn btn-ghost" id="resetTodayBtn" type="button">🔄 Reset Centang Hari Ini</button>
+      <button class="btn btn-ghost" id="closeSettingsBtn" type="button">Tutup</button>
+    </div>
+  </section>
+
+  <!-- Konfirmasi (pengganti dialog bawaan browser) -->
+  <div class="confirm-overlay" id="confirmOverlay" hidden>
+    <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <div class="confirm-emoji" id="confirmEmoji" aria-hidden="true">🗑️</div>
+      <h3 id="confirmTitle">Hapus kegiatan?</h3>
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="confirmCancel" type="button">Batal</button>
+        <button class="btn btn-danger-solid" id="confirmOk" type="button">Ya, hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

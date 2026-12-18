@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B6BFF"/>
+      <stop offset="0.55" stop-color="#B36BFF"/>
+      <stop offset="1" stop-color="#FF7BAC"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE873"/>
+      <stop offset="1" stop-color="#FFB020"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Latar penuh (aman untuk maskable) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="430" cy="80" r="90" fill="#ffffff" opacity="0.12"/>
+  <circle cx="60" cy="440" r="110" fill="#ffffff" opacity="0.10"/>
+
+  <!-- Bintang tersenyum -->
+  <path d="M256 60 L301.8 171.9 L422.4 180.9 L330.2 259.1 L358.9 376.6 L256 313 L153.1 376.6 L181.8 259.1 L89.6 180.9 L210.2 171.9 Z"
+        fill="url(#star)" stroke="#FFB020" stroke-width="14" stroke-linejoin="round"/>
+  <ellipse cx="216" cy="222" rx="13" ry="17" fill="#3B2A6B"/>
+  <ellipse cx="296" cy="222" rx="13" ry="17" fill="#3B2A6B"/>
+  <circle cx="212" cy="216" r="4.5" fill="#ffffff"/>
+  <circle cx="292" cy="216" r="4.5" fill="#ffffff"/>
+  <circle cx="188" cy="256" r="17" fill="#FF8FA3" opacity="0.8"/>
+  <circle cx="324" cy="256" r="17" fill="#FF8FA3" opacity="0.8"/>
+  <path d="M232 264 Q256 288 280 264" fill="none" stroke="#3B2A6B" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Lencana centang -->
+  <circle cx="384" cy="388" r="62" fill="#2FD3C0" stroke="#ffffff" stroke-width="14"/>
+  <path d="M356 388 L378 410 L416 370" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
